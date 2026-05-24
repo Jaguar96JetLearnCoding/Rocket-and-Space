@@ -24,6 +24,25 @@ while run==True:
                 rocketx=rocketx+10
             if event.key==pygame.K_s:
                 rockety=rockety+10
-            
+    keypressed=pygame.key.get_pressed()
+    if keypressed[pygame.K_UP]:
+        rockety=rockety-2
+    if keypressed[pygame.K_LEFT]:
+        rocketx=rocketx-2
+    if keypressed[pygame.K_RIGHT]:
+        rocketx=rocketx+2
+    if keypressed[pygame.K_DOWN]:
+        rockety=rockety+2
+    
+    if rockety<0:
+        rockety=0
+    if rocketx<0:
+        rocketx=0
+    if rocketx>450:
+        rocketx=450
+    if rockety>381:
+        rockety=381
+
+
     pygame.display.update()
     
